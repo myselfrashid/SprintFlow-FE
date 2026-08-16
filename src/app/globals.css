@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
 @import "tailwindcss";
 
@@ -5,4 +6,77 @@
 @theme {
   --breakpoint-xs: 480px;
   --font-lato: 'Lato', sans-serif;
+  --font-dm-sans: 'DM Sans', sans-serif;
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f5f9;
+  --color-surface-hover: #f8fafc;
+
+  /* Sidebar */
+  --color-sidebar: #0f172a;
+  --color-sidebar-secondary: #111c30;
+  --color-sidebar-hover: #1e293b;
+  --color-sidebar-active: #27344d;
+
+  /* Primary brand */
+  --color-primary: #6366f1;
+  --color-primary-hover: #4f46e5;
+  --color-primary-active: #4338ca;
+  --color-primary-light: #eef2ff;
+  --color-primary-muted: #c7d2fe;
+
+  /* Text */
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #94a3b8;
+  --color-text-subtle: #64748b;
+
+  --color-text-sidebar: #f8fafc;
+  --color-text-sidebar-muted: #94a3b8;
+
+  /* Borders */
+  --color-border: #e2e8f0;
+  --color-border-subtle: #f1f5f9;
+  --color-border-strong: #cbd5e1;
+
+  /* Initial/avatar colors */
+  --color-avatar-purple: #7c3aed;
+  --color-avatar-blue: #3b82f6;
+  --color-avatar-green: #22c55e;
+  --color-avatar-orange: #f59e0b;
+  --color-avatar-pink: #ec4899;
+  --color-avatar-cyan: #06b6d4;
+
+  /* Issue priorities */
+  --color-priority-urgent: #ef4444;
+  --color-priority-high: #f97316;
+  --color-priority-medium: #f59e0b;
+  --color-priority-low: #22c55e;
+
+  /* Issue statuses */
+  --color-status-backlog: #94a3b8;
+  --color-status-todo: #3b82f6;
+  --color-status-progress: #f59e0b;
+  --color-status-review: #a855f7;
+  --color-status-done: #22c55e;
+
+  /* Status backgrounds */
+  --color-status-backlog-bg: #f1f5f9;
+  --color-status-todo-bg: #eff6ff;
+  --color-status-progress-bg: #fffbeb;
+  --color-status-review-bg: #faf5ff;
+  --color-status-done-bg: #f0fdf4;
+
+  /* Feedback */
+  --color-success: #22c55e;
+  --color-success-light: #f0fdf4;
+
+  --color-warning: #f59e0b;
+  --color-warning-light: #fffbeb;
+
+  --color-danger: #ef4444;
+  --color-danger-light: #fef2f2;
+
+  --color-info: #3b82f6;
+  --color-info-light: #eff6ff;
 }
