@@ -1,11 +1,5 @@
+import DashboardView from "@/src/features/dashboard/components/DashboardView";
 
+const DashboardPage = () => <DashboardView />;
 
-const page = () => {
-  return (
-    <div>
-      Hello
-    </div>
-  )
-}
-
-export default page
+export default DashboardPage;
