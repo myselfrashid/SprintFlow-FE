@@ -1,12 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
 @import "tailwindcss";
 
 
 @theme {
   --breakpoint-xs: 480px;
-  --font-lato: 'Lato', sans-serif;
-  --font-dm-sans: 'DM Sans', sans-serif;
+  --font-lato: var(--font-lato-source), sans-serif;
+  --font-dm-sans: var(--font-dm-sans-source), sans-serif;
   --color-background: #f8fafc;
   --color-surface: #ffffff;
   --color-surface-muted: #f1f5f9;

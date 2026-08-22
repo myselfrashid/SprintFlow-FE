@@ -1,17 +1,5 @@
-import Header from '@/src/components/common/Header';
-import Sidebar from '@/src/components/common/Sidebar';
+import AppShell from "@/src/components/layout/AppShell";
 
-const layout = ({ children }: LayoutProps<"/">
-) => {
-  return (
-    <div className="h-screen flex">
-      <Sidebar />
-      <div className="flex flex-col h-full w-full">
-        <Header />
-        {children}
-      </div>
-    </div>
-  )
-}
+const AppLayout = ({ children }: LayoutProps<"/">) => <AppShell>{children}</AppShell>;
 
-export default layout
+export default AppLayout;
