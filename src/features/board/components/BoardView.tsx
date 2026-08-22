@@ -3,6 +3,7 @@
 import {
   DndContext,
   DragOverlay,
+  KeyboardSensor,
   PointerSensor,
   useSensor,
   useSensors,
@@ -28,7 +29,10 @@ const BoardView = () => {
   const projects = useAppSelector(selectProjects);
   const [projectFilter, setProjectFilter] = useState("ALL");
   const [activeIssueId, setActiveIssueId] = useState<string | null>(null);
-  const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
+    useSensor(KeyboardSensor),
+  );
 
   const visibleIssues = useMemo(
     () => issues.filter((issue) => projectFilter === "ALL" || issue.projectId === projectFilter),

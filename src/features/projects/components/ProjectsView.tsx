@@ -108,7 +108,11 @@ const ProjectsView = () => {
 
       {isCreating && (
         <Modal title="Create project" description="Set up a focused workspace for related issues." onClose={() => setIsCreating(false)}>
-          <ProjectForm onSubmit={handleCreate} onCancel={() => setIsCreating(false)} />
+          <ProjectForm
+            projects={projects}
+            onSubmit={handleCreate}
+            onCancel={() => setIsCreating(false)}
+          />
         </Modal>
       )}
       {toast && <Toast message={toast} onClose={closeToast} />}

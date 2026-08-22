@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 
 import { issuePriorities, issueStatuses, priorityLabels, statusLabels } from "@/src/features/issues/utils/issueDisplay";
+import { dateInputToUtcISOString, utcISOStringToDateInput } from "@/src/helpers/utcDate";
 import type { CreateIssueInput, Issue } from "@/src/types/issue";
 import type { Project } from "@/src/types/project";
 import type { User } from "@/src/types/user";
@@ -24,7 +25,7 @@ const IssueForm = ({ issue, projects, users, onSubmit, onCancel }: IssueFormProp
     issue?.priority ?? "MEDIUM",
   );
   const [assigneeId, setAssigneeId] = useState(issue?.assigneeId ?? "");
-  const [dueDate, setDueDate] = useState(issue?.dueDate ?? "");
+  const [dueDate, setDueDate] = useState(utcISOStringToDateInput(issue?.dueDate));
   const [error, setError] = useState("");
 
   const inputClassName =
@@ -50,7 +51,7 @@ const IssueForm = ({ issue, projects, users, onSubmit, onCancel }: IssueFormProp
       status,
       priority,
       assigneeId: assigneeId || undefined,
-      dueDate: dueDate || undefined,
+      dueDate: dueDate ? dateInputToUtcISOString(dueDate) : undefined,
     });
   };
 

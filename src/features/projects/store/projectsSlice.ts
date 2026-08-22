@@ -1,6 +1,7 @@
 import { createSlice, nanoid, type PayloadAction } from "@reduxjs/toolkit";
 
 import { seedProjects } from "@/src/constants/seedData";
+import { isProjectKeyAvailable, normalizeProjectKey } from "@/src/features/projects/utils/projectValidation";
 import type { CreateProjectInput, Project } from "@/src/types/project";
 
 export interface ProjectsState {
@@ -17,11 +18,13 @@ const projectsSlice = createSlice({
   reducers: {
     createProject: {
       reducer: (state, action: PayloadAction<Project>) => {
+        if (!isProjectKeyAvailable(state.items, action.payload.key)) return;
         state.items.push(action.payload);
       },
       prepare: (project: CreateProjectInput) => ({
         payload: {
           ...project,
+          key: normalizeProjectKey(project.key),
           id: nanoid(),
           createdAt: new Date().toISOString(),
         },

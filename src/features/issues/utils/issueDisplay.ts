@@ -1,5 +1,7 @@
 import type { IssuePriority, IssueStatus } from "@/src/types/issue";
 
+import { normalizeUtcISOString } from "@/src/helpers/utcDate";
+
 export const issueStatuses: IssueStatus[] = [
   "BACKLOG",
   "TODO",
@@ -43,9 +45,13 @@ export const priorityClassNames: Record<IssuePriority, string> = {
 export const formatIssueDate = (date?: string) => {
   if (!date) return "Not set";
 
+  const utcDate = normalizeUtcISOString(date);
+  if (!utcDate) return "Invalid date";
+
   return new Intl.DateTimeFormat("en-US", {
     month: "short",
     day: "numeric",
     year: "numeric",
-  }).format(new Date(date));
+    timeZone: "UTC",
+  }).format(new Date(utcDate));
 };

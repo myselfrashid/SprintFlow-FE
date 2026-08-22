@@ -1,7 +1,7 @@
 "use client";
 
 import { XIcon } from "@phosphor-icons/react";
-import { useEffect, useId, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 
 interface ModalProps {
   title: string;
@@ -19,43 +19,48 @@ const sizeClassNames = {
 
 const Modal = ({ title, description, children, onClose, size = "lg" }: ModalProps) => {
   const titleId = useId();
+  const descriptionId = useId();
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
+    const dialog = dialogRef.current;
+    const previouslyFocusedElement = document.activeElement;
+    if (!dialog) return;
+
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
+    dialog.showModal();
 
     return () => {
+      if (dialog.open) dialog.close();
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
+      if (previouslyFocusedElement instanceof HTMLElement) {
+        previouslyFocusedElement.focus();
+      }
     };
-  }, [onClose]);
+  }, []);
 
   return (
-    <div
-      role="presentation"
-      className="fixed inset-0 z-[70] flex items-end justify-center bg-slate-950/50 p-0 sm:items-center sm:p-4"
+    <dialog
+      ref={dialogRef}
+      aria-labelledby={titleId}
+      aria-describedby={description ? descriptionId : undefined}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
       onMouseDown={(event) => {
         if (event.currentTarget === event.target) onClose();
       }}
+      className={`m-0 mt-auto max-h-[92dvh] w-full overflow-y-auto rounded-t-2xl border-0 bg-surface p-0 text-left shadow-2xl backdrop:bg-slate-950/50 sm:m-auto sm:rounded-xl ${sizeClassNames[size]}`}
     >
-      <section
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        className={`max-h-[92dvh] w-full overflow-y-auto rounded-t-2xl bg-surface shadow-2xl sm:rounded-xl ${sizeClassNames[size]}`}
-      >
+      <section>
         <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-border bg-surface px-5 py-4 sm:px-6">
           <div>
             <h2 id={titleId} className="font-dm-sans text-lg font-semibold text-text-primary">
               {title}
             </h2>
-            {description && <p className="mt-1 text-sm text-text-subtle">{description}</p>}
+            {description && <p id={descriptionId} className="mt-1 text-sm text-text-subtle">{description}</p>}
           </div>
           <button
             type="button"
@@ -68,7 +73,7 @@ const Modal = ({ title, description, children, onClose, size = "lg" }: ModalProp
         </div>
         {children}
       </section>
-    </div>
+    </dialog>
   );
 };
 

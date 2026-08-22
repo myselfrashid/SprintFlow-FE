@@ -2,16 +2,19 @@
 
 import { useState, type FormEvent } from "react";
 
+import { isProjectKeyAvailable, normalizeProjectKey } from "@/src/features/projects/utils/projectValidation";
 import type { CreateProjectInput } from "@/src/types/project";
+import type { Project } from "@/src/types/project";
 
 interface ProjectFormProps {
+  projects: Pick<Project, "key">[];
   onSubmit: (project: CreateProjectInput) => void;
   onCancel: () => void;
 }
 
 const colors = ["#7c3aed", "#3b82f6", "#22c55e", "#f59e0b", "#ec4899", "#06b6d4"];
 
-const ProjectForm = ({ onSubmit, onCancel }: ProjectFormProps) => {
+const ProjectForm = ({ projects, onSubmit, onCancel }: ProjectFormProps) => {
   const [name, setName] = useState("");
   const [key, setKey] = useState("");
   const [description, setDescription] = useState("");
@@ -31,9 +34,14 @@ const ProjectForm = ({ onSubmit, onCancel }: ProjectFormProps) => {
       return;
     }
 
+    if (!isProjectKeyAvailable(projects, key)) {
+      setError("Project key must be unique.");
+      return;
+    }
+
     onSubmit({
       name: name.trim(),
-      key: key.trim().toUpperCase().slice(0, 5),
+      key: normalizeProjectKey(key),
       description: description.trim(),
       color,
     });

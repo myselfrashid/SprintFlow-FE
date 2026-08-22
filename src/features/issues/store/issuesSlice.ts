@@ -1,6 +1,7 @@
 import { createSlice, nanoid, type PayloadAction } from "@reduxjs/toolkit";
 
 import { seedIssues } from "@/src/constants/seedData";
+import { dateInputToUtcISOString, normalizeUtcISOString } from "@/src/helpers/utcDate";
 import type {
   CreateIssueInput,
   Issue,
@@ -22,6 +23,11 @@ type NewIssuePayload = CreateIssueInput & {
   updatedAt: string;
 };
 
+const normalizeDueDate = (dueDate?: string) =>
+  dueDate
+    ? dateInputToUtcISOString(dueDate) ?? normalizeUtcISOString(dueDate)
+    : undefined;
+
 const issuesSlice = createSlice({
   name: "issues",
   initialState,
@@ -41,6 +47,7 @@ const issuesSlice = createSlice({
         return {
           payload: {
             ...issue,
+            dueDate: normalizeDueDate(issue.dueDate),
             id: nanoid(),
             createdAt: timestamp,
             updatedAt: timestamp,
@@ -60,14 +67,38 @@ const issuesSlice = createSlice({
         const issue = state.items.find((item) => item.id === action.payload.id);
 
         if (issue) {
+          const projectChanged =
+            action.payload.changes.projectId !== undefined &&
+            action.payload.changes.projectId !== issue.projectId;
+
+          if (projectChanged) {
+            const targetProjectIssueNumbers = state.items
+              .filter(
+                (item) =>
+                  item.id !== issue.id &&
+                  item.projectId === action.payload.changes.projectId,
+              )
+              .map((item) => item.issueNumber);
+
+            issue.issueNumber = Math.max(100, ...targetProjectIssueNumbers) + 1;
+          }
+
           Object.assign(issue, action.payload.changes, {
             updatedAt: action.payload.updatedAt,
           });
         }
       },
-      prepare: (payload: { id: string; changes: UpdateIssueChanges }) => ({
-        payload: { ...payload, updatedAt: new Date().toISOString() },
-      }),
+      prepare: (payload: { id: string; changes: UpdateIssueChanges }) => {
+        const changes = { ...payload.changes };
+
+        if ("dueDate" in changes) {
+          changes.dueDate = normalizeDueDate(changes.dueDate);
+        }
+
+        return {
+          payload: { ...payload, changes, updatedAt: new Date().toISOString() },
+        };
+      },
     },
     deleteIssue: (state, action: PayloadAction<string>) => {
       state.items = state.items.filter((issue) => issue.id !== action.payload);

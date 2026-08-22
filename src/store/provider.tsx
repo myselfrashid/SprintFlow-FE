@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Provider } from "react-redux";
 
+import StoreHydrationFallback from "@/src/components/common/StoreHydrationFallback";
 import { restoreIssues } from "@/src/features/issues/store/issuesSlice";
 import { restoreProjects } from "@/src/features/projects/store/projectsSlice";
 import { loadAppState, saveAppState } from "@/src/lib/storage/appStorage";
@@ -15,6 +16,7 @@ interface StoreProviderProps {
 
 const StoreProvider = ({ children }: StoreProviderProps) => {
   const [store] = useState(makeStore);
+  const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {
     const persistedState = loadAppState();
@@ -29,10 +31,19 @@ const StoreProvider = ({ children }: StoreProviderProps) => {
       saveAppState({ issues: state.issues, projects: state.projects });
     });
 
-    return unsubscribe;
+    const hydrationTimer = window.setTimeout(() => setIsHydrated(true), 0);
+
+    return () => {
+      window.clearTimeout(hydrationTimer);
+      unsubscribe();
+    };
   }, [store]);
 
-  return <Provider store={store}>{children}</Provider>;
+  return (
+    <Provider store={store}>
+      {isHydrated ? children : <StoreHydrationFallback />}
+    </Provider>
+  );
 };
 
 export default StoreProvider;
