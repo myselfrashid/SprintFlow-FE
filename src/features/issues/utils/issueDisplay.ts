@@ -42,7 +42,7 @@ export const priorityClassNames: Record<IssuePriority, string> = {
   URGENT: "bg-danger-light text-priority-urgent",
 };
 
-export const formatIssueDate = (date?: string) => {
+const formatDate = (date: string | undefined, timeZone?: string) => {
   if (!date) return "Not set";
 
   const utcDate = normalizeUtcISOString(date);
@@ -52,6 +52,11 @@ export const formatIssueDate = (date?: string) => {
     month: "short",
     day: "numeric",
     year: "numeric",
-    timeZone: "UTC",
+    ...(timeZone ? { timeZone } : {}),
   }).format(new Date(utcDate));
 };
+
+export const formatDueDate = (date?: string) => formatDate(date, "UTC");
+
+export const formatTimestampDate = (date?: string, timeZone?: string) =>
+  formatDate(date, timeZone);

@@ -45,4 +45,32 @@ describe("StoreProvider hydration", () => {
     expect(await screen.findByText("Stored issues: 1")).toBeInTheDocument();
     expect(screen.queryByText(`Stored issues: ${seedIssues.length}`)).not.toBeInTheDocument();
   });
+
+  it("writes migrated version-one state back to localStorage", async () => {
+    window.localStorage.setItem(
+      "sprintflow-state",
+      JSON.stringify({
+        version: 1,
+        issues: { items: [{ ...seedIssues[0], dueDate: "2026-08-21" }] },
+        projects: { items: seedProjects },
+      }),
+    );
+
+    render(
+      <StoreProvider>
+        <IssueCount />
+      </StoreProvider>,
+    );
+
+    expect(await screen.findByText("Stored issues: 1")).toBeInTheDocument();
+
+    const persistedState = JSON.parse(
+      window.localStorage.getItem("sprintflow-state") ?? "{}",
+    ) as { version?: number; issues?: { items?: Array<{ dueDate?: string }> } };
+
+    expect(persistedState.version).toBe(2);
+    expect(persistedState.issues?.items?.[0].dueDate).toBe(
+      "2026-08-21T00:00:00.000Z",
+    );
+  });
 });

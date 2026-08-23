@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatIssueDate } from "@/src/features/issues/utils/issueDisplay";
+import { formatDueDate, formatTimestampDate } from "@/src/features/issues/utils/issueDisplay";
 
 import {
   dateInputToUtcISOString,
@@ -28,6 +28,12 @@ describe("UTC date helpers", () => {
   });
 
   it("formats date-only values without a timezone shift", () => {
-    expect(formatIssueDate("2026-08-21T00:00:00.000Z")).toBe("Aug 21, 2026");
+    expect(formatDueDate("2026-08-21T00:00:00.000Z")).toBe("Aug 21, 2026");
+  });
+
+  it("formats timestamps in the user's timezone", () => {
+    expect(formatTimestampDate("2026-08-21T20:00:00.000Z", "Asia/Kolkata")).toBe(
+      "Aug 22, 2026",
+    );
   });
 });

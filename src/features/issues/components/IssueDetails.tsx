@@ -2,7 +2,7 @@
 
 import { PencilSimpleIcon, TrashIcon } from "@phosphor-icons/react";
 
-import { formatIssueDate, priorityClassNames, priorityLabels, statusClassNames, statusLabels } from "@/src/features/issues/utils/issueDisplay";
+import { formatDueDate, formatTimestampDate, priorityClassNames, priorityLabels, statusClassNames, statusLabels } from "@/src/features/issues/utils/issueDisplay";
 import type { Issue } from "@/src/types/issue";
 import type { Project } from "@/src/types/project";
 import type { User } from "@/src/types/user";
@@ -21,9 +21,9 @@ const IssueDetails = ({ issue, project, assignee, onEdit, onDelete }: IssueDetai
     { label: "Priority", value: <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${priorityClassNames[issue.priority]}`}>{priorityLabels[issue.priority]}</span> },
     { label: "Project", value: project?.name ?? "Unknown project" },
     { label: "Assignee", value: assignee?.name ?? "Unassigned" },
-    { label: "Due date", value: formatIssueDate(issue.dueDate) },
-    { label: "Created", value: formatIssueDate(issue.createdAt) },
-    { label: "Updated", value: formatIssueDate(issue.updatedAt) },
+    { label: "Due date", value: formatDueDate(issue.dueDate) },
+    { label: "Created", value: formatTimestampDate(issue.createdAt) },
+    { label: "Updated", value: formatTimestampDate(issue.updatedAt) },
   ];
 
   return (

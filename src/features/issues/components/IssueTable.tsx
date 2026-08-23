@@ -1,7 +1,7 @@
 "use client";
 
 import { seedUsers } from "@/src/constants/seedData";
-import { formatIssueDate, priorityClassNames, priorityLabels, statusClassNames, statusLabels } from "@/src/features/issues/utils/issueDisplay";
+import { formatTimestampDate, priorityClassNames, priorityLabels, statusClassNames, statusLabels } from "@/src/features/issues/utils/issueDisplay";
 import type { Issue } from "@/src/types/issue";
 import type { Project } from "@/src/types/project";
 
@@ -48,7 +48,7 @@ const IssueTable = ({ issues, projects, onSelect }: IssueTableProps) => (
                   <span className="flex items-center gap-2 text-text-secondary"><span className="flex h-7 w-7 items-center justify-center rounded-full bg-avatar-purple text-[10px] font-semibold text-white">{assignee.initials}</span>{assignee.name}</span>
                 ) : <span className="text-text-muted">Unassigned</span>}
               </td>
-              <td className="whitespace-nowrap px-5 py-3.5 text-text-subtle">{formatIssueDate(issue.updatedAt)}</td>
+              <td className="whitespace-nowrap px-5 py-3.5 text-text-subtle">{formatTimestampDate(issue.updatedAt)}</td>
             </tr>
           );
         })}
