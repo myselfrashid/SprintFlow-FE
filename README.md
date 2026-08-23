@@ -4,6 +4,17 @@ SprintFlow is a polished, frontend-only project-management application inspired 
 
 > SprintFlow is currently an MVP portfolio project. Projects and issues are stored in the browser; no backend, database, or authentication service is required.
 
+## Screenshots
+<img width="1365" height="767" alt="Screenshot 2026-08-23 234626" src="https://github.com/user-attachments/assets/4ae13483-e243-4641-aafb-5ab7bd63947f" />
+<img width="1365" height="767" alt="Screenshot 2026-08-23 234615" src="https://github.com/user-attachments/assets/f8d42243-a785-445d-bdb9-303f977d14d3" />
+<img width="1365" height="767" alt="Screenshot 2026-08-23 234503" src="https://github.com/user-attachments/assets/e79b0b38-f00c-457b-87f4-380cea85588a" />
+<img width="1365" height="767" alt="Screenshot 2026-08-23 234449" src="https://github.com/user-attachments/assets/c29e165c-391d-4231-b6e2-a339fa07b2f7" />
+<img width="1365" height="767" alt="Screenshot 2026-08-23 234436" src="https://github.com/user-attachments/assets/2237a105-3739-4a63-a516-7ed64acf78e9" />
+<img width="1365" height="766" alt="Screenshot 2026-08-23 234321" src="https://github.com/user-attachments/assets/81f05e90-abb0-498a-ad36-90bd2a73ac0b" />
+<img width="1365" height="767" alt="Screenshot 2026-08-23 234310" src="https://github.com/user-attachments/assets/a0a0e371-d836-4259-832a-e22a696dc266" />
+<img width="1365" height="767" alt="Screenshot 2026-08-23 234255" src="https://github.com/user-attachments/assets/2914a199-008b-49f3-981e-91629288c681" />
+
+
 ## Highlights
 
 - Responsive application shell with dashboard, projects, issues, board, and settings views
