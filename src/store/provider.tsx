@@ -24,6 +24,7 @@ const StoreProvider = ({ children }: StoreProviderProps) => {
     if (persistedState) {
       store.dispatch(restoreIssues(persistedState.issues.items));
       store.dispatch(restoreProjects(persistedState.projects.items));
+      saveAppState({ issues: persistedState.issues, projects: persistedState.projects });
     }
 
     const unsubscribe = store.subscribe(() => {

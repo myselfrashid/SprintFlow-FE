@@ -37,4 +37,38 @@ describe("persisted app state", () => {
       }),
     ).toBeUndefined();
   });
+
+  it("repairs duplicate project keys, IDs, issue IDs, and issue numbers", () => {
+    const state = parsePersistedAppState({
+      version: 1,
+      projects: {
+        items: [
+          seedProjects[0],
+          { ...seedProjects[1], id: seedProjects[0].id, key: seedProjects[0].key },
+        ],
+      },
+      issues: {
+        items: [
+          seedIssues[0],
+          {
+            ...seedIssues[1],
+            id: seedIssues[0].id,
+            projectId: seedIssues[0].projectId,
+            issueNumber: seedIssues[0].issueNumber,
+          },
+        ],
+      },
+    });
+
+    expect(state?.projects.items.map((project) => project.id)).toEqual([
+      "e-commerce-platform",
+      "e-commerce-platform-2",
+    ]);
+    expect(state?.projects.items.map((project) => project.key)).toEqual(["EC", "EC2"]);
+    expect(state?.issues.items.map((issue) => issue.id)).toEqual([
+      "issue-ec-101",
+      "issue-ec-101-2",
+    ]);
+    expect(state?.issues.items.map((issue) => issue.issueNumber)).toEqual([101, 102]);
+  });
 });

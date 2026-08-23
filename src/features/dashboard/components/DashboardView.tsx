@@ -1,3 +1,4 @@
+import DashboardGreeting from "./DashboardGreeting";
 import IssueStatusChart from "./IssueStatusChart";
 import MyFocus from "./MyFocus";
 import ProjectOverview from "./ProjectOverview";
@@ -7,9 +8,7 @@ const DashboardView = () => (
   <div className="mx-auto w-full max-w-7xl space-y-6">
     <div>
       <p className="text-sm font-medium text-primary">Workspace overview</p>
-      <h1 className="mt-1 font-dm-sans text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl">
-        Good morning, Rashid
-      </h1>
+      <DashboardGreeting name="Rashid" />
       <p className="mt-1 text-sm text-text-subtle">
         Here&apos;s what&apos;s happening across your projects.
       </p>
